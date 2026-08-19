@@ -529,3 +529,8 @@ Creating turbopack project {
 
  GET /account/register 200 in 1698ms (next.js: 1106ms, application-code: 592ms)
  GET /shop 200 in 1894ms (next.js: 800ms, application-code: 1094ms)
+✓ Compiled in 2.2s
+ GET /shop 200 in 844ms (next.js: 417ms, application-code: 426ms)
+ GET /shop 200 in 187ms (next.js: 5ms, application-code: 182ms)
+ GET /shop 200 in 128ms (next.js: 7ms, application-code: 122ms)
+ GET /shop 200 in 128ms (next.js: 38ms, application-code: 90ms)
