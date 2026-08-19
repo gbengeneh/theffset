@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FFSET Autos">
+  <defs>
+    <radialGradient id="autos-mark-bg" cx="50%" cy="36%" r="78%">
+      <stop offset="0%" stop-color="#1c1c1f" />
+      <stop offset="100%" stop-color="#0a0a0b" />
+    </radialGradient>
+    <linearGradient id="autos-mark-mono" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef0f3" />
+      <stop offset="55%" stop-color="#c7cad2" />
+      <stop offset="100%" stop-color="#b3352b" />
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#autos-mark-bg)" />
+  <circle cx="32" cy="32" r="29.5" fill="none" stroke="rgba(199,202,210,0.35)" stroke-width="1" />
+
+  <text
+    x="32"
+    y="39"
+    text-anchor="middle"
+    font-family="Arial,'Segoe UI',sans-serif"
+    font-weight="700"
+    font-size="26"
+    letter-spacing="-1"
+    fill="url(#autos-mark-mono)"
+  >FA</text>
+
+  <path d="M21 46.5 H43" stroke="#b3352b" stroke-width="1.4" stroke-linecap="round" />
+</svg>
