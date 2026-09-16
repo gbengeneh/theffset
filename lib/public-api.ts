@@ -76,7 +76,8 @@ export async function getMarketplaceListings(filters: { category?: string; featu
   return Array.isArray(response) ? response : response.data;
 }
 
-export async function getMarketplacePage(filters: {category?:string;q?:string;condition?:string;min_price?:string;max_price?:string;sort?:string;page?:string}={}):Promise<{data:MarketplaceListing[];meta:{current_page:number;last_page:number;total:number}}>{
+export type ShopFiltersInput = Partial<Record<"category"|"q"|"condition"|"min_price"|"max_price"|"sort"|"page"|"make"|"model"|"year"|"transmission"|"fuel_type"|"max_mileage"|"brand"|"gender"|"size"|"color"|"material"|"storage"|"memory", string>>;
+export async function getMarketplacePage(filters: ShopFiltersInput={}):Promise<{data:MarketplaceListing[];meta:{current_page:number;last_page:number;total:number}}>{
  const params=new URLSearchParams();Object.entries(filters).forEach(([key,value])=>{if(value)params.set(key,value)});params.set("per_page","12");
  return publicFetch(`/marketplace/listings?${params}`,{data:[],meta:{current_page:1,last_page:1,total:0}});
 }

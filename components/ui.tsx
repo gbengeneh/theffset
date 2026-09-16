@@ -12,7 +12,7 @@ export function Panel({ as = "div", children, className = "", compact = false }:
   const Component = as;
 
   return (
-    <Component className={`glass-panel rounded-2xl ${compact ? "p-4 md:p-5" : "p-5 md:p-6"} ${className}`.trim()}>
+    <Component className={`glass-panel rounded-lg ${compact ? "p-3 md:p-4" : "p-4 md:p-5"} ${className}`.trim()}>
       {children}
     </Component>
   );

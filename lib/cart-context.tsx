@@ -60,10 +60,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const key = `${listing.id}:${purchase_type}:${optionKey}`;
       const found = current.find((item) => item.key === key);
       return found
-        ? current.map((item) => item.key === key ? { ...item, quantity: purchase_type === "deposit" ? 1 : item.quantity + 1 } : item)
+        ? current.map((item) => item.key === key ? { ...item, quantity: purchase_type === "deposit" || listing.category.slug === "autos" ? 1 : item.quantity + 1 } : item)
         : [...current, { key, listing, variant_id, quantity: 1, purchase_type, selected_options }];
     }),
-    updateQuantity: (key, quantity) => setItems((current) => current.map((item) => item.key === key ? { ...item, quantity: Math.max(1, Math.min(20, quantity)) } : item)),
+    updateQuantity: (key, quantity) => setItems((current) => current.map((item) => item.key === key ? { ...item, quantity: item.purchase_type === "deposit" || item.listing.category.slug === "autos" ? 1 : Math.max(1, Math.min(20, Number.isFinite(quantity) ? quantity : 1)) } : item)),
     remove: (key) => setItems((current) => current.filter((item) => item.key !== key)),
     clear: () => setItems([]),
   }), [items]);

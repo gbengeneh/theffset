@@ -18,7 +18,7 @@ export function Navbar() {
       <div className="container-shell flex items-center justify-between gap-5 py-4">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <div className="steel-ring flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-black/60">
-            <span className="display-font text-lg font-bold text-[var(--steel-soft)]">FA</span>
+            <span className="display-font text-lg font-bold text-[var(--steel-soft)]">FF</span>
           </div>
           <div>
             <p className="display-font text-lg font-semibold tracking-[0.12em] text-white">FFSET STORE</p>

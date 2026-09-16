@@ -15,7 +15,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const listing = await getMarketplaceListing(slug);
   if (!listing) notFound();
   const related=(await getMarketplaceListings({category:listing.category.slug})).filter(item=>item.id!==listing.id).slice(0,3);
-  const categoryDetails = listing.details ?? listing.fashion_details ?? listing.gadget_details;
+  const categoryDetails = listing.category.slug === "autos" ? listing.details : listing.category.slug === "fashion" ? listing.fashion_details : listing.category.slug === "gadgets" ? listing.gadget_details : null;
   const details = categoryDetails ? Object.entries(categoryDetails).filter(([key, value]) => !["type", "features", "specifications", "vin"].includes(key) && value !== null && (!Array.isArray(value) || value.length)) : [];
   return <PageSection className="section-space">
     <Link href={`/shop?category=${listing.category.slug}`} className="text-xs text-[var(--muted)] hover:text-white">← Back to {listing.category.name}</Link>

@@ -1,30 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import type { ShopFiltersInput } from "@/lib/public-api";
 
 type ShopFiltersProps = {
   category?: string;
-  filters: {
-    q?: string;
-    condition?: string;
-    min_price?: string;
-    max_price?: string;
-    sort?: string;
-  };
+  filters: ShopFiltersInput;
 };
 
 export function ShopFilters({ category, filters }: ShopFiltersProps) {
   const [open, setOpen] = useState(false);
-  const activeCount = [
-    filters.q,
-    filters.condition,
-    filters.min_price,
-    filters.max_price,
-    filters.sort && filters.sort !== "newest" ? filters.sort : undefined,
-  ].filter(Boolean).length;
+  const activeCount = Object.entries(filters).filter(([key, value]) => value && !["category", "page"].includes(key) && !(key === "sort" && value === "newest")).length;
 
   return (
-    <div className="glass-panel mt-4 overflow-hidden rounded-2xl sm:mt-5">
+    <div className="glass-panel mt-4 overflow-hidden rounded-lg sm:mt-5">
       <button
         type="button"
         className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left lg:hidden"
@@ -53,22 +42,38 @@ export function ShopFilters({ category, filters }: ShopFiltersProps) {
         className={`${open ? "grid" : "hidden"} gap-3 border-t border-white/10 p-4 sm:grid-cols-2 lg:grid lg:grid-cols-3 lg:border-0`}
       >
         {category ? <input type="hidden" name="category" value={category} /> : null}
-        <input className="form-input" name="q" defaultValue={filters.q} placeholder="Search products or SKU" />
-        <select className="form-input" name="condition" defaultValue={filters.condition ?? ""}>
+        <input aria-label="Search products or SKU" className="form-input" name="q" defaultValue={filters.q} placeholder="Search products or SKU" />
+        <select aria-label="Product condition" className="form-input" name="condition" defaultValue={filters.condition ?? ""}>
           <option value="">Any condition</option>
           <option value="new">New</option>
           <option value="used">Used</option>
           <option value="refurbished">Refurbished</option>
-          <option value="certified_pre_owned">Certified pre-owned</option>
+          {category === "autos" ? <option value="certified_pre_owned">Certified pre-owned</option> : null}
         </select>
-        <select className="form-input" name="sort" defaultValue={filters.sort ?? "newest"}>
+        <select aria-label="Sort products" className="form-input" name="sort" defaultValue={filters.sort ?? "newest"}>
           <option value="newest">Newest first</option>
           <option value="price_asc">Price: low to high</option>
           <option value="price_desc">Price: high to low</option>
         </select>
-        <input className="form-input" name="min_price" type="number" min="0" defaultValue={filters.min_price} placeholder="Minimum price" />
-        <input className="form-input" name="max_price" type="number" min="0" defaultValue={filters.max_price} placeholder="Maximum price" />
-        <button className="auto-button auto-button-primary min-h-11 px-5">Apply filters</button>
+        <input aria-label="Minimum price" className="form-input" name="min_price" type="number" min="0" defaultValue={filters.min_price} placeholder="Minimum price" />
+        <input aria-label="Maximum price" className="form-input" name="max_price" type="number" min="0" defaultValue={filters.max_price} placeholder="Maximum price" />
+        {category === "autos" ? <>
+          <label><span className="form-label">Make</span><input className="form-input mt-1" name="make" defaultValue={filters.make} placeholder="Toyota" /></label>
+          <label><span className="form-label">Model</span><input className="form-input mt-1" name="model" defaultValue={filters.model} placeholder="Camry" /></label>
+          <label><span className="form-label">Year</span><input className="form-input mt-1" name="year" type="number" min={1900} max={new Date().getFullYear()+1} defaultValue={filters.year} /></label>
+          <label><span className="form-label">Transmission</span><select className="form-input mt-1" name="transmission" defaultValue={filters.transmission ?? ""}><option value="">Any transmission</option><option value="automatic">Automatic</option><option value="manual">Manual</option></select></label>
+          <label><span className="form-label">Fuel type</span><select className="form-input mt-1" name="fuel_type" defaultValue={filters.fuel_type ?? ""}><option value="">Any fuel</option>{["petrol","diesel","hybrid","electric"].map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+          <label><span className="form-label">Maximum mileage (km)</span><input className="form-input mt-1" name="max_mileage" type="number" min={0} defaultValue={filters.max_mileage} /></label>
+        </> : null}
+        {category === "fashion" ? <>
+          <label><span className="form-label">Brand</span><input className="form-input mt-1" name="brand" defaultValue={filters.brand} /></label>
+          <label><span className="form-label">Audience</span><select className="form-input mt-1" name="gender" defaultValue={filters.gender ?? ""}><option value="">Any audience</option>{["men","women","unisex","kids"].map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+          <label><span className="form-label">Size</span><input className="form-input mt-1" name="size" defaultValue={filters.size} placeholder="M" /></label>
+          <label><span className="form-label">Colour</span><input className="form-input mt-1" name="color" defaultValue={filters.color} /></label>
+          <label><span className="form-label">Material</span><input className="form-input mt-1" name="material" defaultValue={filters.material} /></label>
+        </> : null}
+        {category === "gadgets" ? <>{["brand","storage","memory"].map(field=><label key={field}><span className="form-label capitalize">{field === "memory" ? "Memory / RAM" : field}</span><input className="form-input mt-1" name={field} defaultValue={filters[field as keyof ShopFiltersInput]} /></label>)}</> : null}
+        <button className="auto-button auto-button-primary min-h-10 px-5">Apply filters</button>
       </form>
     </div>
   );
